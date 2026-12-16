@@ -11,14 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace satisfyAttestationGate {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    attestationId: {
-      displayName: 'AttestationId';
+    attestationDigest: {
+      displayName: 'AttestationDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    cellPlanId: {
-      displayName: 'CellPlanId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -35,14 +35,14 @@ export namespace satisfyAttestationGate {
       nullable: false;
       type: 'boolean';
     };
-    executionMode: {
-      displayName: 'ExecutionMode';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    gateDescription: {
-      displayName: 'GateDescription';
+    executionMode: {
+      displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -65,8 +65,26 @@ export namespace satisfyAttestationGate {
       nullable: false;
       type: 'boolean';
     };
-    satisfiedAt: {
-      displayName: 'SatisfiedAt';
+    issuerActorId: {
+      displayName: 'IssuerActorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    satisfiedTimestamp: {
+      displayName: 'SatisfiedTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -86,20 +104,20 @@ export namespace satisfyAttestationGate {
   };
 
   /**
-   * Marks a single attestation gate as satisfied, recording the satisfaction timestamp.
+   * Marks a specific attestation gate as satisfied with a cryptographic digest and issuer identity.
    */
   export interface Params {
-    readonly attestationId: ActionParam.PrimitiveType<'string'>;
+    readonly attestationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly cellPlanId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly gateDescription: ActionParam.PrimitiveType<'string'>;
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly gateIndex: ActionParam.PrimitiveType<'integer'>;
 
@@ -107,7 +125,13 @@ export namespace satisfyAttestationGate {
 
     readonly isSatisfied: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly satisfiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly issuerActorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly satisfiedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace satisfyAttestationGate {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a single attestation gate as satisfied, recording the satisfaction timestamp.
+     * Marks a specific attestation gate as satisfied with a cryptographic digest and issuer identity.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: satisfyAttestationGate.Params,
@@ -132,29 +156,32 @@ export namespace satisfyAttestationGate {
 }
 
 /**
- * Marks a single attestation gate as satisfied, recording the satisfaction timestamp.
+ * Marks a specific attestation gate as satisfied with a cryptographic digest and issuer identity.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} attestationId
- * @param {ActionParam.PrimitiveType<"string">} [cellPlanId]
+ * @param {ActionParam.PrimitiveType<"string">} attestationDigest
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} gateDescription
  * @param {ActionParam.PrimitiveType<"integer">} gateIndex
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} isSatisfied
- * @param {ActionParam.PrimitiveType<"timestamp">} [satisfiedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [issuerActorId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [satisfiedTimestamp]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface satisfyAttestationGate extends ActionDefinition<satisfyAttestationGate.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'satisfyAttestationGate';
-    description: 'Marks a single attestation gate as satisfied, recording the satisfaction timestamp.';
+    description: 'Marks a specific attestation gate as satisfied with a cryptographic digest and issuer identity.';
     displayName: 'Satisfy Attestation Gate';
     modifiedEntities: {
       Attestation: {

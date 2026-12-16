@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WorldPort } from './WorldPort.js';
 import type { Terminal } from './Terminal.js';
+import type { VesselPortCall } from './VesselPortCall.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,37 +18,46 @@ import type {
 
 export namespace Berth {
   export type PropertyKeys =
-    | 'berthId'
-    | 'berthLabel'
+    | 'berthCode'
+    | 'berthLengthMeters'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'deactivationTimestamp'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAvailable'
+    | 'isDeactivated'
     | 'maxDraughtMeters'
-    | 'maxVesselLengthMeters'
-    | 'portId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedBerths: Terminal.ObjectSet;
-    readonly port: $SingleLinkAccessor<WorldPort>;
+    readonly parentTerminal: $SingleLinkAccessor<Terminal>;
+    readonly usedBerth: $SingleLinkAccessor<VesselPortCall>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BerthId'
+     *   display name: 'BerthCode'
      */
-    readonly berthId: $PropType['string'];
+    readonly berthCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BerthLabel'
+     *   display name: 'BerthLengthMeters'
      */
-    readonly berthLabel: $PropType['string'] | undefined;
+    readonly berthLengthMeters: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,9 +67,21 @@ export namespace Berth {
     /**
      *   property status: active
      *
+     *   display name: 'DeactivationTimestamp'
+     */
+    readonly deactivationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -76,9 +97,9 @@ export namespace Berth {
     /**
      *   property status: active
      *
-     *   display name: 'IsAvailable'
+     *   display name: 'IsDeactivated'
      */
-    readonly isAvailable: $PropType['boolean'] | undefined;
+    readonly isDeactivated: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +109,15 @@ export namespace Berth {
     /**
      *   property status: active
      *
-     *   display name: 'MaxVesselLengthMeters'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly maxVesselLengthMeters: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PortId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly portId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,16 +151,16 @@ export interface Berth extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'Berth';
-  primaryKeyApiName: 'berthId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: Berth.ObjectSet;
     props: Berth.Props;
     linksType: Berth.Links;
     strictProps: Berth.StrictProps;
-    requiredProps: 'berthId';
+    requiredProps: 'entityId';
     apiName: 'Berth';
-    description: 'A physical berth within a world port where vessels can moor.';
+    description: 'A physical berth within a terminal where vessels moor for cargo operations.';
     displayName: 'Berth';
     icon: {
       type: 'blueprint';
@@ -148,31 +169,37 @@ export interface Berth extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedBerths: $ObjectMetadata.Link<Terminal, true>;
-      port: $ObjectMetadata.Link<WorldPort, false>;
+      parentTerminal: $ObjectMetadata.Link<Terminal, false>;
+      usedBerth: $ObjectMetadata.Link<VesselPortCall, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'berthId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BerthId'
+       *   display name: 'BerthCode'
        */
-      berthId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      berthCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BerthLabel'
+       *   display name: 'BerthLengthMeters'
        */
-      berthLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      berthLengthMeters: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,9 +209,21 @@ export interface Berth extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'DeactivationTimestamp'
+       */
+      deactivationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,9 +239,9 @@ export interface Berth extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAvailable'
+       *   display name: 'IsDeactivated'
        */
-      isAvailable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isDeactivated: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +251,15 @@ export interface Berth extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MaxVesselLengthMeters'
+       *   display name: 'OntologyVerificationState'
        */
-      maxVesselLengthMeters: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PortId'
+       *   display name: 'RepositoryAnchorId'
        */
-      portId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,7 +275,7 @@ export interface Berth extends $ObjectTypeDefinition {
     };
     rid: 'ri.Berth';
     status: 'ACTIVE';
-    titleProperty: 'berthId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +285,7 @@ export const Berth = {
   type: 'object',
   apiName: 'Berth',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'berthId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.Berth',

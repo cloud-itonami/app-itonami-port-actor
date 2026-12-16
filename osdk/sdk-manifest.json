@@ -1,18 +1,18 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-port-actor-v1",
   "ontologyApiName": "cloudItonamiAppItonamiPortActor",
-  "ontologySha256": "20b8c3c6d6065ca754438c88f23ca61abcb4cf35347f1307c94f0ce3b2e988e2",
-  "ontologyMetadataSha256": "d29b9bc19abf598a66a8df19206ace41d836b8b9774aaae4df06fc7e0484a878",
-  "sdkTreeSha256": "02123949c2b556c79cb63a3a053cba2ba01e9d736e356d288b2aeddb200ff9c9",
-  "fileCount": 19,
+  "ontologySha256": "13efc1d2a87f3457110c490ff63326c142940ed1606ede9a66c6de5898c14e99",
+  "ontologyMetadataSha256": "ec12d690f947bb5befc15c51c59522f1a8bf56c4c495a0bfacd9672746cc02fa",
+  "sdkTreeSha256": "62df30fc669675929c5a602d5775a710ec0f72c91ec0b123e18f5fed7ab1203c",
+  "fileCount": 21,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "7aa94f3c63bdb0ff3e2b0d130222ea21afea30db16f2348ea339948068aeb068"
+      "sha256": "fab7262b8fcf2d4ec59f2598d290345880cd4dde47fdbc19b3376abaa303bce6"
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "a2d6e7811d32cafbb64fdfa78b93138f76b78b6c232fe39a18995ae3c59af01b"
+      "sha256": "2b1cdc731614e68f1f1e126d0edcc157eef84839f4564fcf2cfa693d7eb2069f"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,23 +20,23 @@
     },
     {
       "path": "sdk/ontology/actions/deactivateBerth.ts",
-      "sha256": "ad7cd4bf7f926ab71e476e3debc3df72f3786582bbcf905515b4b4e6926e3a18"
+      "sha256": "3a33979a818514d99a8b34534beaa1b0da5c28d9f825beb01ab8b2ef4a47d5c9"
     },
     {
       "path": "sdk/ontology/actions/evaluateCellGates.ts",
-      "sha256": "3e5d45f24cd582ce53f813901e0798b98d3c3abdb827e3060e2bc79275e94374"
+      "sha256": "c1e736ae1c6dc2875f7e867a8eddfacf2d96ad6a6c86cd301b5a5b1b5208f522"
     },
     {
       "path": "sdk/ontology/actions/recordVesselPortCall.ts",
-      "sha256": "bf2b946ab2dc043a2236e68fc88b00a503a55a2be47776621840b2f0aedf4311"
+      "sha256": "c380ef76f2b1549ee352a4026fdf88180de7ea954946cc1738fc42e8c63affe9"
     },
     {
       "path": "sdk/ontology/actions/registerWorldPort.ts",
-      "sha256": "ef513f71590cce13755c812ff81438bac591513e6703e8a382c07fa7c8147f18"
+      "sha256": "87501af46d053158b38b33cee46d74073cbf05ca60906322534a27c0461fb1b7"
     },
     {
       "path": "sdk/ontology/actions/satisfyAttestationGate.ts",
-      "sha256": "5c331075b39668851048e3106e5ddb4d735c670616f46e0dd4ebf41ee2f862ad"
+      "sha256": "13061c39110d22be6aa37ac2b6ebd379d9f1287e6a24a8153ecaefe53b1937ac"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,35 +48,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "1aa502eb5f55d8b7ad4166e600a4f2a1b902cc6cd8b7bea90529d142a9e9f6dc"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "60717a712855fe8e07c1058041a0b050a3a0a053dfcf29f8eae1aaf36431be73"
+      "sha256": "a9b6f91d8a6006c98e73e7b3f363ae3cba9ce6b039bae0d01069ec9c3b0b1f69"
     },
     {
       "path": "sdk/ontology/objects/Attestation.ts",
-      "sha256": "344621f96f8d2d5d5fa1f504ccdbc1b38b8957dfb76f044aaeeef7cb5533113b"
+      "sha256": "1f7f45884130eafd05be231c5d5ea3b918e431e65c5dc43930d31eb7e6d8cdad"
     },
     {
       "path": "sdk/ontology/objects/Berth.ts",
-      "sha256": "712dcd856ce2cecbe67cc31451e1f3dae904b12243fe6abe17c1e51b7f6df6ec"
+      "sha256": "60d2e1110950c7a1b79706ac390078cceb9adadbf3095225a0012be6076baa22"
     },
     {
       "path": "sdk/ontology/objects/CellPlan.ts",
-      "sha256": "084389953d5cccd3b69d59e1541d55e5692b28e055030b5057ab6dcbd2c0dfb9"
+      "sha256": "75268c451981e3a1f355b3226db19ebfd21011b130ff5578a2d85b6876cee142"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "6c714b8900e704e2356dff565f95957808c353780dd0fb5b7fb146c92033f5be"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "f3cca7e7653d1a91e5b5562c949871bcb4ec446e512713a572f26b26f850ba6e"
     },
     {
       "path": "sdk/ontology/objects/Terminal.ts",
-      "sha256": "27adb65b1c83977602c9c3e1e6dd6d7f5b493340a95586a2d46cb8caa9f9a21a"
+      "sha256": "86ef37ccaf9874513172986268566c7aa39c9115b97223457cdb6a97440512e1"
     },
     {
       "path": "sdk/ontology/objects/VesselPortCall.ts",
-      "sha256": "8077ad80162a7401482481bbd78dd8673153d28396e4a0881fc90d98271eed75"
+      "sha256": "1644cb34e6379c1894b91c839758490e2aaef1c9ee5f5f112446f9f8469fc2e2"
     },
     {
       "path": "sdk/ontology/objects/WorldPort.ts",
-      "sha256": "2ea1f4e5f02cea8315d7d33b64fc167fe96b946b737c62e9e0d498fd555ee43b"
+      "sha256": "cad252397d61bb8c8c52c2c6e8b4821076ef7b19ee0965ec93079d7a8da5734c"
     },
     {
       "path": "sdk/ontology/queries.ts",

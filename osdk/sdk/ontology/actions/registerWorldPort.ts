@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerWorldPort {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    countryCode: {
-      displayName: 'CountryCode';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -29,6 +29,12 @@ export namespace registerWorldPort {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -41,28 +47,22 @@ export namespace registerWorldPort {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    lastSyncedAt: {
-      displayName: 'LastSyncedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    portCallId: {
-      displayName: 'PortCallId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    portId: {
-      displayName: 'PortId';
+    latitude: {
+      displayName: 'Latitude';
       multiplicity: false;
       nullable: false;
+      type: 'double';
+    };
+    longitude: {
+      displayName: 'Longitude';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     portName: {
@@ -71,8 +71,26 @@ export namespace registerWorldPort {
       nullable: false;
       type: 'string';
     };
-    region: {
-      displayName: 'Region';
+    regionFacet: {
+      displayName: 'RegionFacet';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    registrationTimestamp: {
+      displayName: 'RegistrationTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    unLocode: {
+      displayName: 'UnLocode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,30 +110,36 @@ export namespace registerWorldPort {
   };
 
   /**
-   * Registers a new world port into the registry with its UN/LOCODE, region facet, and initial operational status.
+   * Registers a new world port in the port actor with UN/LOCODE, coordinates, and region facet.
    */
   export interface Params {
-    readonly countryCode: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly latitude: ActionParam.PrimitiveType<'double'>;
 
-    readonly lastSyncedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly longitude?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly portCallId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly portId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly portName: ActionParam.PrimitiveType<'string'>;
 
-    readonly region: ActionParam.PrimitiveType<'string'>;
+    readonly regionFacet?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registrationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly unLocode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace registerWorldPort {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new world port into the registry with its UN/LOCODE, region facet, and initial operational status.
+     * Registers a new world port in the port actor with UN/LOCODE, coordinates, and region facet.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerWorldPort.Params,
@@ -140,30 +164,33 @@ export namespace registerWorldPort {
 }
 
 /**
- * Registers a new world port into the registry with its UN/LOCODE, region facet, and initial operational status.
+ * Registers a new world port in the port actor with UN/LOCODE, coordinates, and region facet.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} countryCode
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastSyncedAt]
- * @param {ActionParam.PrimitiveType<"string">} [portCallId]
- * @param {ActionParam.PrimitiveType<"string">} portId
+ * @param {ActionParam.PrimitiveType<"double">} latitude
+ * @param {ActionParam.PrimitiveType<"double">} [longitude]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} portName
- * @param {ActionParam.PrimitiveType<"string">} region
+ * @param {ActionParam.PrimitiveType<"string">} [regionFacet]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registrationTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} unLocode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerWorldPort extends ActionDefinition<registerWorldPort.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerWorldPort';
-    description: 'Registers a new world port into the registry with its UN/LOCODE, region facet, and initial operational status.';
+    description: 'Registers a new world port in the port actor with UN/LOCODE, coordinates, and region facet.';
     displayName: 'Register World Port';
     modifiedEntities: {
       WorldPort: {

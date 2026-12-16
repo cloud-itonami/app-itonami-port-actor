@@ -18,44 +18,46 @@ import type {
 
 export namespace Terminal {
   export type PropertyKeys =
-    | 'annualThroughputTeu'
-    | 'berthId'
-    | 'cargoType'
+    | 'canonicalTargetId'
+    | 'capacitySlots'
+    | 'cargoTypeFacet'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'operatingSince'
-    | 'portId'
-    | 'terminalId'
+    | 'ontologyVerificationState'
+    | 'operatingStatus'
+    | 'repositoryAnchorId'
+    | 'terminalCode'
     | 'terminalName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly port: $SingleLinkAccessor<WorldPort>;
-    readonly terminal: $SingleLinkAccessor<Berth>;
+    readonly berths: Berth.ObjectSet;
+    readonly parentPort: $SingleLinkAccessor<WorldPort>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnnualThroughputTeu'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly annualThroughputTeu: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BerthId'
+     *   display name: 'CapacitySlots'
      */
-    readonly berthId: $PropType['string'] | undefined;
+    readonly capacitySlots: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CargoType'
+     *   display name: 'CargoTypeFacet'
      */
-    readonly cargoType: $PropType['string'] | undefined;
+    readonly cargoTypeFacet: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -71,6 +73,12 @@ export namespace Terminal {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -83,21 +91,27 @@ export namespace Terminal {
     /**
      *   property status: active
      *
-     *   display name: 'OperatingSince'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operatingSince: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PortId'
+     *   display name: 'OperatingStatus'
      */
-    readonly portId: $PropType['string'] | undefined;
+    readonly operatingStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TerminalId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly terminalId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TerminalCode'
+     */
+    readonly terminalCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,16 +151,16 @@ export interface Terminal extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'Terminal';
-  primaryKeyApiName: 'terminalId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: Terminal.ObjectSet;
     props: Terminal.Props;
     linksType: Terminal.Links;
     strictProps: Terminal.StrictProps;
-    requiredProps: 'terminalId';
+    requiredProps: 'entityId';
     apiName: 'Terminal';
-    description: 'A cargo-handling terminal within a world port, partitioned by cargo type facet.';
+    description: 'A terminal within a world port, handling specific cargo types and operating under terminal authority.';
     displayName: 'Terminal';
     icon: {
       type: 'blueprint';
@@ -155,37 +169,37 @@ export interface Terminal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      port: $ObjectMetadata.Link<WorldPort, false>;
-      terminal: $ObjectMetadata.Link<Berth, false>;
+      berths: $ObjectMetadata.Link<Berth, true>;
+      parentPort: $ObjectMetadata.Link<WorldPort, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'terminalId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AnnualThroughputTeu'
+       *   display name: 'CanonicalTargetId'
        */
-      annualThroughputTeu: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BerthId'
+       *   display name: 'CapacitySlots'
        */
-      berthId: $PropertyDef<'string', 'nullable', 'single'>;
+      capacitySlots: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CargoType'
+       *   display name: 'CargoTypeFacet'
        */
-      cargoType: $PropertyDef<'string', 'nullable', 'single'>;
+      cargoTypeFacet: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,6 +215,12 @@ export interface Terminal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -213,21 +233,27 @@ export interface Terminal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OperatingSince'
+       *   display name: 'OntologyVerificationState'
        */
-      operatingSince: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PortId'
+       *   display name: 'OperatingStatus'
        */
-      portId: $PropertyDef<'string', 'nullable', 'single'>;
+      operatingStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TerminalId'
+       *   display name: 'RepositoryAnchorId'
        */
-      terminalId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TerminalCode'
+       */
+      terminalCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,7 +275,7 @@ export interface Terminal extends $ObjectTypeDefinition {
     };
     rid: 'ri.Terminal';
     status: 'ACTIVE';
-    titleProperty: 'terminalId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +285,7 @@ export const Terminal = {
   type: 'object',
   apiName: 'Terminal',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'terminalId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.Terminal',

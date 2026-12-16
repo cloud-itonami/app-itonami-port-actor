@@ -11,16 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace evaluateCellGates {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    cellName: {
-      displayName: 'CellName';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    cellPlanId: {
-      displayName: 'CellPlanId';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -29,17 +23,17 @@ export namespace evaluateCellGates {
       nullable: false;
       type: 'timestamp';
     };
-    currentGateStatus: {
-      displayName: 'CurrentGateStatus';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,14 +47,32 @@ export namespace evaluateCellGates {
       nullable: false;
       type: 'string';
     };
-    lastEvaluatedAt: {
-      displayName: 'LastEvaluatedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    planTimestamp: {
+      displayName: 'PlanTimestamp';
+      multiplicity: false;
+      nullable: false;
       type: 'timestamp';
     };
-    requiredGates: {
-      displayName: 'RequiredGates';
+    planVersion: {
+      displayName: 'PlanVersion';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    requiredGateCount: {
+      displayName: 'RequiredGateCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
@@ -80,26 +92,30 @@ export namespace evaluateCellGates {
   };
 
   /**
-   * Re-evaluates all 7 required attestation gates for a cell plan and transitions status to ready or blocked accordingly.
+   * Evaluates all 7 required gates for a cell plan and determines whether the plan is fully attested.
    */
   export interface Params {
-    readonly cellName: ActionParam.PrimitiveType<'string'>;
-
-    readonly cellPlanId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly currentGateStatus: ActionParam.PrimitiveType<'string'>;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastEvaluatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly requiredGates: ActionParam.PrimitiveType<'integer'>;
+    readonly planTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly planVersion: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly requiredGateCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace evaluateCellGates {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Re-evaluates all 7 required attestation gates for a cell plan and transitions status to ready or blocked accordingly.
+     * Evaluates all 7 required gates for a cell plan and determines whether the plan is fully attested.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: evaluateCellGates.Params,
@@ -124,28 +140,30 @@ export namespace evaluateCellGates {
 }
 
 /**
- * Re-evaluates all 7 required attestation gates for a cell plan and transitions status to ready or blocked accordingly.
+ * Evaluates all 7 required gates for a cell plan and determines whether the plan is fully attested.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} cellName
- * @param {ActionParam.PrimitiveType<"string">} cellPlanId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} currentGateStatus
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastEvaluatedAt]
- * @param {ActionParam.PrimitiveType<"integer">} requiredGates
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} planTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} planVersion
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} requiredGateCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface evaluateCellGates extends ActionDefinition<evaluateCellGates.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'evaluateCellGates';
-    description: 'Re-evaluates all 7 required attestation gates for a cell plan and transitions status to ready or blocked accordingly.';
+    description: 'Evaluates all 7 required gates for a cell plan and determines whether the plan is fully attested.';
     displayName: 'Evaluate Cell Gates';
     modifiedEntities: {
       CellPlan: {
