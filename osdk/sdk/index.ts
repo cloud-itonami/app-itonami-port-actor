@@ -10,7 +10,16 @@ export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
-export { Attestation, Berth, CellPlan, Terminal, VesselPortCall, WorldPort } from './ontology/objects.js';
+export {
+  Attestation,
+  Berth,
+  CellPlan,
+  RepositoryAnchor,
+  SekaiShushuDomain,
+  Terminal,
+  VesselPortCall,
+  WorldPort,
+} from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
 export * as $Queries from './ontology/queries.js';

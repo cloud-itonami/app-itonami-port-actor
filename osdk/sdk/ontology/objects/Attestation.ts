@@ -17,36 +17,39 @@ import type {
 
 export namespace Attestation {
   export type PropertyKeys =
-    | 'attestationId'
-    | 'cellPlanId'
+    | 'attestationDigest'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'gateDescription'
     | 'gateIndex'
     | 'governanceStatus'
     | 'isSatisfied'
-    | 'satisfiedAt'
+    | 'issuerActorId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'satisfiedTimestamp'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly cellPlan: $SingleLinkAccessor<CellPlan>;
+    readonly governingPlan: $SingleLinkAccessor<CellPlan>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AttestationId'
+     *   display name: 'AttestationDigest'
      */
-    readonly attestationId: $PropType['string'];
+    readonly attestationDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CellPlanId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cellPlanId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,15 +65,15 @@ export namespace Attestation {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'EntityId'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'GateDescription'
+     *   display name: 'ExecutionMode'
      */
-    readonly gateDescription: $PropType['string'] | undefined;
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +95,27 @@ export namespace Attestation {
     /**
      *   property status: active
      *
-     *   display name: 'SatisfiedAt'
+     *   display name: 'IssuerActorId'
      */
-    readonly satisfiedAt: $PropType['timestamp'] | undefined;
+    readonly issuerActorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SatisfiedTimestamp'
+     */
+    readonly satisfiedTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +149,16 @@ export interface Attestation extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'Attestation';
-  primaryKeyApiName: 'attestationId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: Attestation.ObjectSet;
     props: Attestation.Props;
     linksType: Attestation.Links;
     strictProps: Attestation.StrictProps;
-    requiredProps: 'attestationId';
+    requiredProps: 'entityId';
     apiName: 'Attestation';
-    description: 'A single attestation gate that must be satisfied for a cell plan to transition from blocked to ready.';
+    description: 'An attestation record that satisfies a specific gate requirement within a cell plan.';
     displayName: 'Attestation';
     icon: {
       type: 'blueprint';
@@ -146,30 +167,30 @@ export interface Attestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      cellPlan: $ObjectMetadata.Link<CellPlan, false>;
+      governingPlan: $ObjectMetadata.Link<CellPlan, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'attestationId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AttestationId'
+       *   display name: 'AttestationDigest'
        */
-      attestationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      attestationDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CellPlanId'
+       *   display name: 'CanonicalTargetId'
        */
-      cellPlanId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,15 +206,15 @@ export interface Attestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'EntityId'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GateDescription'
+       *   display name: 'ExecutionMode'
        */
-      gateDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +236,27 @@ export interface Attestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SatisfiedAt'
+       *   display name: 'IssuerActorId'
        */
-      satisfiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      issuerActorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SatisfiedTimestamp'
+       */
+      satisfiedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +272,7 @@ export interface Attestation extends $ObjectTypeDefinition {
     };
     rid: 'ri.Attestation';
     status: 'ACTIVE';
-    titleProperty: 'attestationId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const Attestation = {
   type: 'object',
   apiName: 'Attestation',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'attestationId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.Attestation',

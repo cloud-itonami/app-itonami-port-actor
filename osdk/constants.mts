@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-port-actor" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-port-actor-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.portactorregistry" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.portactor" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiPortActor" as const;
-export const ONTOLOGY_DISPLAY_NAME = "World Port Registry Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for the port actor: a registry of major world ports with berths, terminals, and vessel port-calls, governed by a declarative cell-plan gate model." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/port-actor-registry-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "World Port Infrastructure Ontology" as const;
+export const ONTOLOGY_SUMMARY = "A governed ontology for the port actor that models world ports, berths, terminals, vessel port-calls, cell plans, and attestations with gate-driven execution semantics." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "portActorToRepositoryAnchor",
+    "fromObject": "WorldPort",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "portActorToCanonicalParent",
+    "fromObject": "WorldPort",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 2 as const;
+export const SDK_PACKAGE_NAME = "@itonami/port-actor-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,33 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "WorldPort": "portId",
-  "Berth": "berthId",
-  "Terminal": "terminalId",
-  "VesselPortCall": "portCallId",
-  "CellPlan": "cellPlanId",
-  "Attestation": "attestationId"
+  "WorldPort": "entityId",
+  "Terminal": "entityId",
+  "Berth": "entityId",
+  "VesselPortCall": "entityId",
+  "CellPlan": "entityId",
+  "Attestation": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
   "register-world-port": {
     "objectType": "WorldPort",
-    "primaryKey": "portId"
-  },
-  "evaluate-cell-gates": {
-    "objectType": "CellPlan",
-    "primaryKey": "cellPlanId"
-  },
-  "satisfy-attestation-gate": {
-    "objectType": "Attestation",
-    "primaryKey": "attestationId"
-  },
-  "record-vessel-port-call": {
-    "objectType": "VesselPortCall",
-    "primaryKey": "portCallId"
+    "primaryKey": "entityId"
   },
   "deactivate-berth": {
     "objectType": "Berth",
-    "primaryKey": "berthId"
+    "primaryKey": "entityId"
+  },
+  "record-vessel-port-call": {
+    "objectType": "VesselPortCall",
+    "primaryKey": "entityId"
+  },
+  "evaluate-cell-gates": {
+    "objectType": "CellPlan",
+    "primaryKey": "entityId"
+  },
+  "satisfy-attestation-gate": {
+    "objectType": "Attestation",
+    "primaryKey": "entityId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

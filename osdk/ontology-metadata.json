@@ -2,7 +2,7 @@
   "actionTypes": {
     "deactivate-berth": {
       "apiName": "deactivate-berth",
-      "description": "Sets a berth to unavailable, preventing new vessel assignments until reactivated.",
+      "description": "Marks a berth as deactivated, preventing new vessel assignments.",
       "displayName": "Deactivate Berth",
       "operations": [
         {
@@ -11,22 +11,31 @@
         }
       ],
       "parameters": {
-        "berthId": {
+        "berthCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BerthId",
+          "displayName": "BerthCode",
           "required": true,
           "typeClasses": []
         },
-        "berthLabel": {
+        "berthLengthMeters": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "BerthLengthMeters",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BerthLabel",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -38,12 +47,30 @@
           "required": true,
           "typeClasses": []
         },
+        "deactivationTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DeactivationTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -109,12 +136,12 @@
             }
           }
         },
-        "isAvailable": {
+        "isDeactivated": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsAvailable",
+          "displayName": "IsDeactivated",
           "required": false,
           "typeClasses": []
         },
@@ -127,21 +154,21 @@
           "required": true,
           "typeClasses": []
         },
-        "maxVesselLengthMeters": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "MaxVesselLengthMeters",
-          "required": true,
-          "typeClasses": []
-        },
-        "portId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PortId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -169,7 +196,7 @@
     },
     "evaluate-cell-gates": {
       "apiName": "evaluate-cell-gates",
-      "description": "Re-evaluates all 7 required attestation gates for a cell plan and transitions status to ready or blocked accordingly.",
+      "description": "Evaluates all 7 required gates for a cell plan and determines whether the plan is fully attested.",
       "displayName": "Evaluate Cell Gates",
       "operations": [
         {
@@ -178,22 +205,13 @@
         }
       ],
       "parameters": {
-        "cellName": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CellName",
-          "required": true,
-          "typeClasses": []
-        },
-        "cellPlanId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CellPlanId",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -205,21 +223,21 @@
           "required": true,
           "typeClasses": []
         },
-        "currentGateStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CurrentGateStatus",
-          "required": true,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -285,21 +303,48 @@
             }
           }
         },
-        "lastEvaluatedAt": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "planTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastEvaluatedAt",
+          "displayName": "PlanTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "planVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PlanVersion",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "requiredGates": {
+        "requiredGateCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "RequiredGates",
+          "displayName": "RequiredGateCount",
           "required": true,
           "typeClasses": []
         },
@@ -327,7 +372,7 @@
     },
     "record-vessel-port-call": {
       "apiName": "record-vessel-port-call",
-      "description": "Ingests a new vessel port-call event from the vessel actor, linking the call to a world port.",
+      "description": "Records a vessel port call event fed from the vessel actor, linking the call to a world port and berth.",
       "displayName": "Record Vessel Port Call",
       "operations": [
         {
@@ -336,21 +381,39 @@
         }
       ],
       "parameters": {
-        "arrivalTime": {
+        "arrivalTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ArrivalTime",
+          "displayName": "ArrivalTimestamp",
           "required": true,
           "typeClasses": []
         },
-        "cargoTonnage": {
+        "callStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CallStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "cargoTonnes": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "CargoTonnage",
+          "displayName": "CargoTonnes",
           "required": false,
           "typeClasses": []
         },
@@ -363,12 +426,12 @@
           "required": true,
           "typeClasses": []
         },
-        "departureTime": {
+        "departureTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "DepartureTime",
+          "displayName": "DepartureTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -378,6 +441,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -443,22 +515,22 @@
             }
           }
         },
-        "isCompleted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsCompleted",
-          "required": false,
-          "typeClasses": []
-        },
-        "portCallId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PortCallId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -494,7 +566,7 @@
     },
     "register-world-port": {
       "apiName": "register-world-port",
-      "description": "Registers a new world port into the registry with its UN/LOCODE, region facet, and initial operational status.",
+      "description": "Registers a new world port in the port actor with UN/LOCODE, coordinates, and region facet.",
       "displayName": "Register World Port",
       "operations": [
         {
@@ -503,13 +575,13 @@
         }
       ],
       "parameters": {
-        "countryCode": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CountryCode",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -527,6 +599,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -592,40 +673,31 @@
             }
           }
         },
-        "isActive": {
+        "latitude": {
           "dataType": {
-            "type": "boolean"
+            "type": "double"
           },
           "description": "",
-          "displayName": "IsActive",
-          "required": false,
-          "typeClasses": []
-        },
-        "lastSyncedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastSyncedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "portCallId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PortCallId",
-          "required": false,
-          "typeClasses": []
-        },
-        "portId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PortId",
+          "displayName": "Latitude",
           "required": true,
+          "typeClasses": []
+        },
+        "longitude": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "Longitude",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "portName": {
@@ -637,12 +709,39 @@
           "required": true,
           "typeClasses": []
         },
-        "region": {
+        "regionFacet": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Region",
+          "displayName": "RegionFacet",
+          "required": false,
+          "typeClasses": []
+        },
+        "registrationTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegistrationTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "unLocode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "UnLocode",
           "required": true,
           "typeClasses": []
         },
@@ -670,7 +769,7 @@
     },
     "satisfy-attestation-gate": {
       "apiName": "satisfy-attestation-gate",
-      "description": "Marks a single attestation gate as satisfied, recording the satisfaction timestamp.",
+      "description": "Marks a specific attestation gate as satisfied with a cryptographic digest and issuer identity.",
       "displayName": "Satisfy Attestation Gate",
       "operations": [
         {
@@ -679,21 +778,21 @@
         }
       ],
       "parameters": {
-        "attestationId": {
+        "attestationDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AttestationId",
+          "displayName": "AttestationDigest",
           "required": true,
           "typeClasses": []
         },
-        "cellPlanId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CellPlanId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -712,6 +811,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -741,15 +849,6 @@
               }
             }
           }
-        },
-        "gateDescription": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GateDescription",
-          "required": true,
-          "typeClasses": []
         },
         "gateIndex": {
           "dataType": {
@@ -804,12 +903,39 @@
           "required": true,
           "typeClasses": []
         },
-        "satisfiedAt": {
+        "issuerActorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "IssuerActorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "satisfiedTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "SatisfiedAt",
+          "displayName": "SatisfiedTimestamp",
           "required": false,
           "typeClasses": []
         },
@@ -838,117 +964,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-port-actor under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "Attestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -957,10 +1075,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "cellPlan",
+          "apiName": "governingPlan",
           "cardinality": "ONE",
-          "displayName": "cellPlan",
-          "foreignKeyPropertyApiName": "cellPlanId",
+          "displayName": "governingPlan",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.CellPlan.cell-plan-requires-attestations.Attestation",
           "objectTypeApiName": "CellPlan",
           "status": "ACTIVE"
@@ -970,7 +1088,7 @@
         "aliases": [],
         "apiName": "Attestation",
         "datasources": [],
-        "description": "A single attestation gate that must be satisfied for a cell plan to transition from blocked to ready.",
+        "description": "An attestation record that satisfies a specific gate requirement within a cell plan.",
         "displayName": "Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -978,26 +1096,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "attestationId",
+        "primaryKey": "entityId",
         "properties": {
-          "attestationId": {
+          "attestationDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AttestationId",
-            "rid": "ri.Attestation.attestationId",
+            "displayName": "AttestationDigest",
+            "rid": "ri.Attestation.attestationDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cellPlanId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CellPlanId",
-            "rid": "ri.Attestation.cellPlanId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Attestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1028,24 +1146,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionMode": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.Attestation.executionMode",
+            "displayName": "EntityId",
+            "rid": "ri.Attestation.entityId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gateDescription": {
+          "executionMode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GateDescription",
-            "rid": "ri.Attestation.gateDescription",
+            "displayName": "ExecutionMode",
+            "rid": "ri.Attestation.executionMode",
             "status": {
               "type": "active"
             },
@@ -1088,12 +1206,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "satisfiedAt": {
+          "issuerActorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "IssuerActorId",
+            "rid": "ri.Attestation.issuerActorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Attestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Attestation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "satisfiedTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "SatisfiedAt",
-            "rid": "ri.Attestation.satisfiedAt",
+            "displayName": "SatisfiedTimestamp",
+            "rid": "ri.Attestation.satisfiedTimestamp",
             "status": {
               "type": "active"
             },
@@ -1127,14 +1281,14 @@
         },
         "rid": "ri.Attestation",
         "status": "ACTIVE",
-        "titleProperty": "attestationId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "Berth": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1143,20 +1297,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "port",
+          "apiName": "parentTerminal",
           "cardinality": "ONE",
-          "displayName": "port",
-          "foreignKeyPropertyApiName": "portId",
-          "linkTypeRid": "ri.WorldPort.port-has-berths.Berth",
-          "objectTypeApiName": "WorldPort",
+          "displayName": "parentTerminal",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.Terminal.terminal-has-berths.Berth",
+          "objectTypeApiName": "Terminal",
           "status": "ACTIVE"
         },
         {
-          "apiName": "assignedBerths",
-          "cardinality": "MANY",
-          "displayName": "assignedBerths",
-          "linkTypeRid": "ri.Berth.berth-assigned-to-terminal.Terminal",
-          "objectTypeApiName": "Terminal",
+          "apiName": "usedBerth",
+          "cardinality": "ONE",
+          "displayName": "usedBerth",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.VesselPortCall.vessel-port-call-uses-berth.Berth",
+          "objectTypeApiName": "VesselPortCall",
           "status": "ACTIVE"
         }
       ],
@@ -1164,7 +1319,7 @@
         "aliases": [],
         "apiName": "Berth",
         "datasources": [],
-        "description": "A physical berth within a world port where vessels can moor.",
+        "description": "A physical berth within a terminal where vessels moor for cargo operations.",
         "displayName": "Berth",
         "icon": {
           "color": "#2D72D2",
@@ -1172,26 +1327,38 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "berthId",
+        "primaryKey": "entityId",
         "properties": {
-          "berthId": {
+          "berthCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BerthId",
-            "rid": "ri.Berth.berthId",
+            "displayName": "BerthCode",
+            "rid": "ri.Berth.berthCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "berthLabel": {
+          "berthLengthMeters": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "BerthLengthMeters",
+            "rid": "ri.Berth.berthLengthMeters",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BerthLabel",
-            "rid": "ri.Berth.berthLabel",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Berth.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1210,12 +1377,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "deactivationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DeactivationTimestamp",
+            "rid": "ri.Berth.deactivationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.Berth.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.Berth.entityId",
             "status": {
               "type": "active"
             },
@@ -1246,12 +1437,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAvailable": {
+          "isDeactivated": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsAvailable",
-            "rid": "ri.Berth.isAvailable",
+            "displayName": "IsDeactivated",
+            "rid": "ri.Berth.isDeactivated",
             "status": {
               "type": "active"
             },
@@ -1270,24 +1461,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "maxVesselLengthMeters": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "MaxVesselLengthMeters",
-            "rid": "ri.Berth.maxVesselLengthMeters",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Berth.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "portId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PortId",
-            "rid": "ri.Berth.portId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Berth.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1321,14 +1512,14 @@
         },
         "rid": "ri.Berth",
         "status": "ACTIVE",
-        "titleProperty": "berthId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "CellPlan": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1337,9 +1528,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "attestations",
+          "apiName": "requiredAttestations",
           "cardinality": "MANY",
-          "displayName": "attestations",
+          "displayName": "requiredAttestations",
           "linkTypeRid": "ri.CellPlan.cell-plan-requires-attestations.Attestation",
           "objectTypeApiName": "Attestation",
           "status": "ACTIVE"
@@ -1349,7 +1540,7 @@
         "aliases": [],
         "apiName": "CellPlan",
         "datasources": [],
-        "description": "A declarative plan defining which cells exist, their required attestations, and allowed effects when fully attested.",
+        "description": "A declarative plan defining which cells exist, which attestations each cell demands, and what effects a fully attested cell may emit.",
         "displayName": "Cell Plan",
         "icon": {
           "color": "#2D72D2",
@@ -1357,26 +1548,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "cellPlanId",
+        "primaryKey": "entityId",
         "properties": {
-          "cellName": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CellName",
-            "rid": "ri.CellPlan.cellName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "cellPlanId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CellPlanId",
-            "rid": "ri.CellPlan.cellPlanId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CellPlan.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1395,24 +1574,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "currentGateStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CurrentGateStatus",
-            "rid": "ri.CellPlan.currentGateStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.CellPlan.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.CellPlan.entityId",
             "status": {
               "type": "active"
             },
@@ -1443,24 +1622,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastEvaluatedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastEvaluatedAt",
-            "rid": "ri.CellPlan.lastEvaluatedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CellPlan.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requiredGates": {
+          "planTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "PlanTimestamp",
+            "rid": "ri.CellPlan.planTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "planVersion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PlanVersion",
+            "rid": "ri.CellPlan.planVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CellPlan.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "requiredGateCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "RequiredGates",
-            "rid": "ri.CellPlan.requiredGates",
+            "displayName": "RequiredGateCount",
+            "rid": "ri.CellPlan.requiredGateCount",
             "status": {
               "type": "active"
             },
@@ -1494,14 +1709,14 @@
         },
         "rid": "ri.CellPlan",
         "status": "ACTIVE",
-        "titleProperty": "cellPlanId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "Terminal": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1510,20 +1725,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "port",
+          "apiName": "parentPort",
           "cardinality": "ONE",
-          "displayName": "port",
-          "foreignKeyPropertyApiName": "portId",
-          "linkTypeRid": "ri.WorldPort.port-has-terminals.Terminal",
+          "displayName": "parentPort",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.WorldPort.world-port-has-terminals.Terminal",
           "objectTypeApiName": "WorldPort",
           "status": "ACTIVE"
         },
         {
-          "apiName": "terminal",
-          "cardinality": "ONE",
-          "displayName": "terminal",
-          "foreignKeyPropertyApiName": "berthId",
-          "linkTypeRid": "ri.Berth.berth-assigned-to-terminal.Terminal",
+          "apiName": "berths",
+          "cardinality": "MANY",
+          "displayName": "berths",
+          "linkTypeRid": "ri.Terminal.terminal-has-berths.Berth",
           "objectTypeApiName": "Berth",
           "status": "ACTIVE"
         }
@@ -1532,7 +1746,7 @@
         "aliases": [],
         "apiName": "Terminal",
         "datasources": [],
-        "description": "A cargo-handling terminal within a world port, partitioned by cargo type facet.",
+        "description": "A terminal within a world port, handling specific cargo types and operating under terminal authority.",
         "displayName": "Terminal",
         "icon": {
           "color": "#2D72D2",
@@ -1540,38 +1754,38 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "terminalId",
+        "primaryKey": "entityId",
         "properties": {
-          "annualThroughputTeu": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Terminal.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capacitySlots": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "AnnualThroughputTeu",
-            "rid": "ri.Terminal.annualThroughputTeu",
+            "displayName": "CapacitySlots",
+            "rid": "ri.Terminal.capacitySlots",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "berthId": {
+          "cargoTypeFacet": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BerthId",
-            "rid": "ri.Terminal.berthId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "cargoType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CargoType",
-            "rid": "ri.Terminal.cargoType",
+            "displayName": "CargoTypeFacet",
+            "rid": "ri.Terminal.cargoTypeFacet",
             "status": {
               "type": "active"
             },
@@ -1602,6 +1816,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.Terminal.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1626,36 +1852,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "operatingSince": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "OperatingSince",
-            "rid": "ri.Terminal.operatingSince",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Terminal.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "portId": {
+          "operatingStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PortId",
-            "rid": "ri.Terminal.portId",
+            "displayName": "OperatingStatus",
+            "rid": "ri.Terminal.operatingStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "terminalId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TerminalId",
-            "rid": "ri.Terminal.terminalId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Terminal.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "terminalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TerminalCode",
+            "rid": "ri.Terminal.terminalCode",
             "status": {
               "type": "active"
             },
@@ -1701,14 +1939,14 @@
         },
         "rid": "ri.Terminal",
         "status": "ACTIVE",
-        "titleProperty": "terminalId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "VesselPortCall": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1720,8 +1958,16 @@
           "apiName": "portCalls",
           "cardinality": "MANY",
           "displayName": "portCalls",
-          "linkTypeRid": "ri.VesselPortCall.vessel-calls-at-port.WorldPort",
+          "linkTypeRid": "ri.VesselPortCall.vessel-port-call-at-world-port.WorldPort",
           "objectTypeApiName": "WorldPort",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "assignedCalls",
+          "cardinality": "MANY",
+          "displayName": "assignedCalls",
+          "linkTypeRid": "ri.VesselPortCall.vessel-port-call-uses-berth.Berth",
+          "objectTypeApiName": "Berth",
           "status": "ACTIVE"
         }
       ],
@@ -1729,7 +1975,7 @@
         "aliases": [],
         "apiName": "VesselPortCall",
         "datasources": [],
-        "description": "An event record of a vessel calling at a specific port, ingested from the vessel actor.",
+        "description": "A record of a vessel calling at a world port, fed by port-call events from the vessel actor.",
         "displayName": "Vessel Port Call",
         "icon": {
           "color": "#2D72D2",
@@ -1737,26 +1983,50 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "portCallId",
+        "primaryKey": "entityId",
         "properties": {
-          "arrivalTime": {
+          "arrivalTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ArrivalTime",
-            "rid": "ri.VesselPortCall.arrivalTime",
+            "displayName": "ArrivalTimestamp",
+            "rid": "ri.VesselPortCall.arrivalTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cargoTonnage": {
+          "callStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CallStatus",
+            "rid": "ri.VesselPortCall.callStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VesselPortCall.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cargoTonnes": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "CargoTonnage",
-            "rid": "ri.VesselPortCall.cargoTonnage",
+            "displayName": "CargoTonnes",
+            "rid": "ri.VesselPortCall.cargoTonnes",
             "status": {
               "type": "active"
             },
@@ -1775,12 +2045,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "departureTime": {
+          "departureTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "DepartureTime",
-            "rid": "ri.VesselPortCall.departureTime",
+            "displayName": "DepartureTimestamp",
+            "rid": "ri.VesselPortCall.departureTimestamp",
             "status": {
               "type": "active"
             },
@@ -1793,6 +2063,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.VesselPortCall.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.VesselPortCall.entityId",
             "status": {
               "type": "active"
             },
@@ -1823,24 +2105,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCompleted": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsCompleted",
-            "rid": "ri.VesselPortCall.isCompleted",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VesselPortCall.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "portCallId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PortCallId",
-            "rid": "ri.VesselPortCall.portCallId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VesselPortCall.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1886,14 +2168,14 @@
         },
         "rid": "ri.VesselPortCall",
         "status": "ACTIVE",
-        "titleProperty": "portCallId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "WorldPort": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1902,28 +2184,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "berths",
-          "cardinality": "MANY",
-          "displayName": "berths",
-          "linkTypeRid": "ri.WorldPort.port-has-berths.Berth",
-          "objectTypeApiName": "Berth",
-          "status": "ACTIVE"
-        },
-        {
           "apiName": "terminals",
           "cardinality": "MANY",
           "displayName": "terminals",
-          "linkTypeRid": "ri.WorldPort.port-has-terminals.Terminal",
+          "linkTypeRid": "ri.WorldPort.world-port-has-terminals.Terminal",
           "objectTypeApiName": "Terminal",
           "status": "ACTIVE"
         },
         {
-          "apiName": "port",
+          "apiName": "calledPort",
           "cardinality": "ONE",
-          "displayName": "port",
-          "foreignKeyPropertyApiName": "portCallId",
-          "linkTypeRid": "ri.VesselPortCall.vessel-calls-at-port.WorldPort",
+          "displayName": "calledPort",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.VesselPortCall.vessel-port-call-at-world-port.WorldPort",
           "objectTypeApiName": "VesselPortCall",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.port-actor-to-repository-anchor.WorldPort",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.port-actor-to-canonical-parent.WorldPort",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1931,7 +2223,7 @@
         "aliases": [],
         "apiName": "WorldPort",
         "datasources": [],
-        "description": "A major world port registered in the port actor, identified by UN/LOCODE.",
+        "description": "A major world port registered in the port actor, identified by UN/LOCODE and geographic coordinates.",
         "displayName": "World Port",
         "icon": {
           "color": "#2D72D2",
@@ -1939,14 +2231,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "portId",
+        "primaryKey": "entityId",
         "properties": {
-          "countryCode": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CountryCode",
-            "rid": "ri.WorldPort.countryCode",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WorldPort.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1977,6 +2269,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.WorldPort.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -2001,48 +2305,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "latitude": {
             "dataType": {
-              "type": "boolean"
+              "type": "double"
             },
-            "displayName": "IsActive",
-            "rid": "ri.WorldPort.isActive",
+            "displayName": "Latitude",
+            "rid": "ri.WorldPort.latitude",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastSyncedAt": {
+          "longitude": {
             "dataType": {
-              "type": "timestamp"
+              "type": "double"
             },
-            "displayName": "LastSyncedAt",
-            "rid": "ri.WorldPort.lastSyncedAt",
+            "displayName": "Longitude",
+            "rid": "ri.WorldPort.longitude",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "portCallId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PortCallId",
-            "rid": "ri.WorldPort.portCallId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "portId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "PortId",
-            "rid": "ri.WorldPort.portId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WorldPort.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2061,12 +2353,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "region": {
+          "regionFacet": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Region",
-            "rid": "ri.WorldPort.region",
+            "displayName": "RegionFacet",
+            "rid": "ri.WorldPort.regionFacet",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registrationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegistrationTimestamp",
+            "rid": "ri.WorldPort.registrationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WorldPort.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "unLocode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "UnLocode",
+            "rid": "ri.WorldPort.unLocode",
             "status": {
               "type": "active"
             },
@@ -2100,57 +2428,179 @@
         },
         "rid": "ri.WorldPort",
         "status": "ACTIVE",
-        "titleProperty": "portId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "portActorGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "portActorGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.port-actor-to-repository-anchor.WorldPort",
+          "objectTypeApiName": "WorldPort",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "portActorDomainItems",
+          "cardinality": "MANY",
+          "displayName": "portActorDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.port-actor-to-canonical-parent.WorldPort",
+          "objectTypeApiName": "WorldPort",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiPortActor",
-    "description": "Ontology for the port actor: a registry of major world ports with berths, terminals, and vessel port-calls, governed by a declarative cell-plan gate model.",
-    "displayName": "World Port Registry Ontology",
+    "description": "A governed ontology for the port actor that models world ports, berths, terminals, vessel port-calls, cell plans, and attestations with gate-driven execution semantics.",
+    "displayName": "World Port Infrastructure Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-port-actor-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

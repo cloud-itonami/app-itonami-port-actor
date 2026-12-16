@@ -11,14 +11,26 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordVesselPortCall {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    arrivalTime: {
-      displayName: 'ArrivalTime';
+    arrivalTimestamp: {
+      displayName: 'ArrivalTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    cargoTonnage: {
-      displayName: 'CargoTonnage';
+    callStatus: {
+      displayName: 'CallStatus';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    cargoTonnes: {
+      displayName: 'CargoTonnes';
       multiplicity: false;
       nullable: true;
       type: 'double';
@@ -29,8 +41,8 @@ export namespace recordVesselPortCall {
       nullable: false;
       type: 'timestamp';
     };
-    departureTime: {
-      displayName: 'DepartureTime';
+    departureTimestamp: {
+      displayName: 'DepartureTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -40,6 +52,12 @@ export namespace recordVesselPortCall {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,16 +71,16 @@ export namespace recordVesselPortCall {
       nullable: false;
       type: 'string';
     };
-    isCompleted: {
-      displayName: 'IsCompleted';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    portCallId: {
-      displayName: 'PortCallId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,26 +104,32 @@ export namespace recordVesselPortCall {
   };
 
   /**
-   * Ingests a new vessel port-call event from the vessel actor, linking the call to a world port.
+   * Records a vessel port call event fed from the vessel actor, linking the call to a world port and berth.
    */
   export interface Params {
-    readonly arrivalTime: ActionParam.PrimitiveType<'timestamp'>;
+    readonly arrivalTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly cargoTonnage?: ActionParam.PrimitiveType<'double'> | null;
+    readonly callStatus?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly cargoTonnes?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly departureTime: ActionParam.PrimitiveType<'timestamp'>;
+    readonly departureTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCompleted?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly portCallId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace recordVesselPortCall {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Ingests a new vessel port-call event from the vessel actor, linking the call to a world port.
+     * Records a vessel port call event fed from the vessel actor, linking the call to a world port and berth.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordVesselPortCall.Params,
@@ -132,21 +156,24 @@ export namespace recordVesselPortCall {
 }
 
 /**
- * Ingests a new vessel port-call event from the vessel actor, linking the call to a world port.
+ * Records a vessel port call event fed from the vessel actor, linking the call to a world port and berth.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} arrivalTime
- * @param {ActionParam.PrimitiveType<"double">} [cargoTonnage]
+ * @param {ActionParam.PrimitiveType<"timestamp">} arrivalTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [callStatus]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} [cargoTonnes]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} departureTime
+ * @param {ActionParam.PrimitiveType<"timestamp">} departureTimestamp
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isCompleted]
- * @param {ActionParam.PrimitiveType<"string">} portCallId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"string">} vesselImo
@@ -154,7 +181,7 @@ export namespace recordVesselPortCall {
 export interface recordVesselPortCall extends ActionDefinition<recordVesselPortCall.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordVesselPortCall';
-    description: 'Ingests a new vessel port-call event from the vessel actor, linking the call to a world port.';
+    description: 'Records a vessel port call event fed from the vessel actor, linking the call to a world port and berth.';
     displayName: 'Record Vessel Port Call';
     modifiedEntities: {
       VesselPortCall: {

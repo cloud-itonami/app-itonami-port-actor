@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.portactorregistry.ontology
+(ontology cloud.itonami.portactor.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-port-actor")
-  (:iri-base "https://itonami.cloud/ns/port-actor-registry#")
+  (:iri-base "https://itonami.cloud/ns/port-actor#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :port-actor-registry/WorldPort
+  (class :port-actor/WorldPort
     (:extends [:kotoba/Resource])
-    (:implements [:port-actor-registry/DomainGovernedArtifact])
-    (:primary-key :port-actor-registry/portId)
-    (:required [:port-actor-registry/portId :port-actor-registry/portName :port-actor-registry/countryCode :port-actor-registry/region :port-actor-registry/isActive :port-actor-registry/lastSyncedAt :port-actor-registry/portCallId])
-    (:invariant "A cell plan is :ready if and only if all 7 attestation gates are satisfied; otherwise it is :blocked with zero emitted effects.")
-    (:meaning "Pure boundary function that checks all 7 required gates and returns :blocked (zero effects) or :ready with one :mst/put-record effect per co"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :port-actor/entityId)
+    (:required [:port-actor/entityId :port-actor/unLocode :port-actor/portName :port-actor/latitude :port-actor/longitude :port-actor/regionFacet :port-actor/registrationTimestamp])
+    (:invariant "A cell plan is fully attested if and only if all 7 required gates have satisfied attestations with valid digests.")
+    (:meaning "Pure boundary function that checks the 7 required gates and returns whether a cell plan is fully attested."))
 
-  (class :port-actor-registry/Berth
+  (class :port-actor/Terminal
     (:extends [:kotoba/Resource])
-    (:implements [:port-actor-registry/DomainGovernedArtifact])
-    (:primary-key :port-actor-registry/berthId)
-    (:required [:port-actor-registry/berthId :port-actor-registry/berthLabel :port-actor-registry/maxVesselLengthMeters :port-actor-registry/maxDraughtMeters :port-actor-registry/isAvailable :port-actor-registry/portId])
-    (:invariant "Every port-call event must reference a valid registered WorldPort by UN/LOCODE before ingestion is accepted.")
-    (:meaning "Handles incoming port-call events from the vessel actor and routes them to the correct port and terminal facets."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :port-actor/entityId)
+    (:required [:port-actor/entityId :port-actor/terminalCode :port-actor/terminalName :port-actor/cargoTypeFacet :port-actor/operatingStatus :port-actor/capacitySlots])
+    (:invariant "Port call events must reference a valid vessel IMO and arrive before the vessel's departure timestamp.")
+    (:meaning "Handles incoming port-call events from the vessel actor and updates vessel port call records."))
 
-  (class :port-actor-registry/Terminal
+  (class :port-actor/Berth
     (:extends [:kotoba/Resource])
-    (:implements [:port-actor-registry/DomainGovernedArtifact])
-    (:primary-key :port-actor-registry/terminalId)
-    (:required [:port-actor-registry/terminalId :port-actor-registry/terminalName :port-actor-registry/cargoType :port-actor-registry/annualThroughputTeu :port-actor-registry/operatingSince :port-actor-registry/portId :port-actor-registry/berthId])
-    (:invariant "Each cell plan belongs to exactly one region facet and one cargo type facet; cross-facet references are prohibited.")
-    (:meaning "Defines the 7 actor facets (regions and cargo types) used to partition the manifest pipelines and cell plans."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :port-actor/entityId)
+    (:required [:port-actor/entityId :port-actor/berthCode :port-actor/berthLengthMeters :port-actor/maxDraughtMeters :port-actor/isDeactivated :port-actor/deactivationTimestamp])
+    (:invariant "A deactivated berth cannot receive new vessel assignments but retains historical port call associations.")
+    (:meaning "Manages berth activation and deactivation state transitions."))
 
-  (class :port-actor-registry/VesselPortCall
+  (class :port-actor/VesselPortCall
     (:extends [:kotoba/Resource])
-    (:implements [:port-actor-registry/DomainGovernedArtifact])
-    (:primary-key :port-actor-registry/portCallId)
-    (:required [:port-actor-registry/portCallId :port-actor-registry/vesselImo :port-actor-registry/arrivalTime :port-actor-registry/departureTime :port-actor-registry/cargoTonnage :port-actor-registry/isCompleted])
-    (:invariant "The manifest must declare exactly 5 capabilities, 13 pipelines (2 cron, 1 subscribeRepos, 10 xrpc), and 7 actor facets.")
-    (:meaning "Vitest invariant layer over the actor manifest ensuring structural consistency of capabilities, pipelines, and facets."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :port-actor/entityId)
+    (:required [:port-actor/entityId :port-actor/vesselImo :port-actor/arrivalTimestamp :port-actor/departureTimestamp :port-actor/cargoTonnes :port-actor/callStatus])
+    (:invariant "Egress is permitted only when the cell plan is fully attested and egressPermitted is true.")
+    (:meaning "Enforces Green-Cross ADR-2608130100 egress permissions based on cell plan attestation state."))
 
-  (class :port-actor-registry/CellPlan
+  (class :port-actor/CellPlan
     (:extends [:kotoba/Resource])
-    (:implements [:port-actor-registry/DomainGovernedArtifact])
-    (:primary-key :port-actor-registry/cellPlanId)
-    (:required [:port-actor-registry/cellPlanId :port-actor-registry/cellName :port-actor-registry/requiredGates :port-actor-registry/currentGateStatus :port-actor-registry/lastEvaluatedAt])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :port-actor/entityId)
+    (:required [:port-actor/entityId :port-actor/planVersion :port-actor/requiredGateCount :port-actor/planTimestamp])
+    (:invariant "A cell plan transitions from VALIDATE_ONLY to VALIDATE_AND_EXECUTE only when the validation digest matches the current attestation state.")
+    (:meaning "Binds VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE via the validation digest."))
+
+  (class :port-actor/Attestation
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :port-actor/entityId)
+    (:required [:port-actor/entityId :port-actor/gateIndex :port-actor/attestationDigest :port-actor/isSatisfied :port-actor/satisfiedTimestamp :port-actor/issuerActorId])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A declarative plan defining which cells exist, their required attestations, and allowed effects when fully attested."))
+    (:meaning "An attestation record that satisfies a specific gate requirement within a cell plan."))
 
-  (class :port-actor-registry/Attestation
-    (:extends [:kotoba/Resource])
-    (:implements [:port-actor-registry/DomainGovernedArtifact])
-    (:primary-key :port-actor-registry/attestationId)
-    (:required [:port-actor-registry/attestationId :port-actor-registry/gateIndex :port-actor-registry/gateDescription :port-actor-registry/isSatisfied :port-actor-registry/satisfiedAt :port-actor-registry/cellPlanId])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A single attestation gate that must be satisfied for a cell plan to transition from blocked to ready."))
+  (relation :port-actor/worldPortHasTerminals
+    (:from :port-actor/WorldPort)
+    (:to :port-actor/Terminal)
+    (:foreign-key :port-actor/entityId))
 
-  (relation :port-actor-registry/portHasBerths
-    (:from :port-actor-registry/WorldPort)
-    (:to :port-actor-registry/Berth)
-    (:foreign-key :port-actor-registry/portId))
+  (relation :port-actor/terminalHasBerths
+    (:from :port-actor/Terminal)
+    (:to :port-actor/Berth)
+    (:foreign-key :port-actor/entityId))
 
-  (relation :port-actor-registry/portHasTerminals
-    (:from :port-actor-registry/WorldPort)
-    (:to :port-actor-registry/Terminal)
-    (:foreign-key :port-actor-registry/portId))
+  (relation :port-actor/vesselPortCallAtWorldPort
+    (:from :port-actor/VesselPortCall)
+    (:to :port-actor/WorldPort)
+    (:foreign-key :port-actor/entityId))
 
-  (relation :port-actor-registry/vesselCallsAtPort
-    (:from :port-actor-registry/VesselPortCall)
-    (:to :port-actor-registry/WorldPort)
-    (:foreign-key :port-actor-registry/portCallId))
+  (relation :port-actor/cellPlanRequiresAttestations
+    (:from :port-actor/CellPlan)
+    (:to :port-actor/Attestation)
+    (:foreign-key :port-actor/entityId))
 
-  (relation :port-actor-registry/cellPlanRequiresAttestations
-    (:from :port-actor-registry/CellPlan)
-    (:to :port-actor-registry/Attestation)
-    (:foreign-key :port-actor-registry/cellPlanId))
+  (relation :port-actor/vesselPortCallUsesBerth
+    (:from :port-actor/VesselPortCall)
+    (:to :port-actor/Berth)
+    (:foreign-key :port-actor/entityId))
 
-  (relation :port-actor-registry/berthAssignedToTerminal
-    (:from :port-actor-registry/Berth)
-    (:to :port-actor-registry/Terminal)
-    (:foreign-key :port-actor-registry/berthId))
+  (cross-relation :port-actor/portActorToRepositoryAnchor
+    (:from :port-actor/WorldPort)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :port-actor/repositoryAnchorId))
 
-  (action :port-actor-registry/register-world-port
-    (:target :port-actor-registry/WorldPort)
+  (cross-relation :port-actor/portActorToCanonicalParent
+    (:from :port-actor/WorldPort)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :port-actor/canonicalTargetId))
+
+  (action :port-actor/register-world-port
+    (:target :port-actor/WorldPort)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new world port into the registry with its UN/LOCODE, region facet, and initial operational status."))
+    (:meaning "Registers a new world port in the port actor with UN/LOCODE, coordinates, and region facet."))
 
-  (action :port-actor-registry/evaluate-cell-gates
-    (:target :port-actor-registry/CellPlan)
+  (action :port-actor/deactivate-berth
+    (:target :port-actor/Berth)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Re-evaluates all 7 required attestation gates for a cell plan and transitions status to ready or blocked accordingly."))
+    (:meaning "Marks a berth as deactivated, preventing new vessel assignments."))
 
-  (action :port-actor-registry/satisfy-attestation-gate
-    (:target :port-actor-registry/Attestation)
+  (action :port-actor/record-vessel-port-call
+    (:target :port-actor/VesselPortCall)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a single attestation gate as satisfied, recording the satisfaction timestamp."))
+    (:meaning "Records a vessel port call event fed from the vessel actor, linking the call to a world port and berth."))
 
-  (action :port-actor-registry/record-vessel-port-call
-    (:target :port-actor-registry/VesselPortCall)
+  (action :port-actor/evaluate-cell-gates
+    (:target :port-actor/CellPlan)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Ingests a new vessel port-call event from the vessel actor, linking the call to a world port."))
+    (:meaning "Evaluates all 7 required gates for a cell plan and determines whether the plan is fully attested."))
 
-  (action :port-actor-registry/deactivate-berth
-    (:target :port-actor-registry/Berth)
+  (action :port-actor/satisfy-attestation-gate
+    (:target :port-actor/Attestation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Sets a berth to unavailable, preventing new vessel assignments until reactivated."))
+    (:meaning "Marks a specific attestation gate as satisfied with a cryptographic digest and issuer identity."))
 
 )

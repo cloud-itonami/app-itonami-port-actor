@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-port-actor under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,46 +128,25 @@ export const objWorldPort = defineObject({
   apiName: "WorldPort",
   displayName: "World Port",
   pluralDisplayName: "World Ports",
-  description: "A major world port registered in the port actor, identified by UN/LOCODE.",
-  primaryKeyPropertyApiName: "portId",
-  titlePropertyApiName: "portId",
+  description: "A major world port registered in the port actor, identified by UN/LOCODE and geographic coordinates.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    portId: str(),
+    entityId: str(),
+    unLocode: str(),
     portName: str(),
-    countryCode: str(),
-    region: str(),
-    isActive: bool(),
-    lastSyncedAt: ts(),
-    portCallId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objBerth = defineObject({
-  apiName: "Berth",
-  displayName: "Berth",
-  pluralDisplayName: "Berths",
-  description: "A physical berth within a world port where vessels can moor.",
-  primaryKeyPropertyApiName: "berthId",
-  titlePropertyApiName: "berthId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    berthId: str(),
-    berthLabel: str(),
-    maxVesselLengthMeters: dbl(),
-    maxDraughtMeters: dbl(),
-    isAvailable: bool(),
-    portId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    latitude: dbl(),
+    longitude: dbl(),
+    regionFacet: str(),
+    registrationTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -133,22 +156,51 @@ export const objTerminal = defineObject({
   apiName: "Terminal",
   displayName: "Terminal",
   pluralDisplayName: "Terminals",
-  description: "A cargo-handling terminal within a world port, partitioned by cargo type facet.",
-  primaryKeyPropertyApiName: "terminalId",
-  titlePropertyApiName: "terminalId",
+  description: "A terminal within a world port, handling specific cargo types and operating under terminal authority.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    terminalId: str(),
+    entityId: str(),
+    terminalCode: str(),
     terminalName: str(),
-    cargoType: str(),
-    annualThroughputTeu: int(),
-    operatingSince: ts(),
-    portId: str(),
-    berthId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    cargoTypeFacet: str(),
+    operatingStatus: str(),
+    capacitySlots: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objBerth = defineObject({
+  apiName: "Berth",
+  displayName: "Berth",
+  pluralDisplayName: "Berths",
+  description: "A physical berth within a terminal where vessels moor for cargo operations.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    berthCode: str(),
+    berthLengthMeters: dbl(),
+    maxDraughtMeters: dbl(),
+    isDeactivated: bool(),
+    deactivationTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -158,21 +210,24 @@ export const objVesselPortCall = defineObject({
   apiName: "VesselPortCall",
   displayName: "Vessel Port Call",
   pluralDisplayName: "Vessel Port Calls",
-  description: "An event record of a vessel calling at a specific port, ingested from the vessel actor.",
-  primaryKeyPropertyApiName: "portCallId",
-  titlePropertyApiName: "portCallId",
+  description: "A record of a vessel calling at a world port, fed by port-call events from the vessel actor.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    portCallId: str(),
+    entityId: str(),
     vesselImo: str(),
-    arrivalTime: ts(),
-    departureTime: ts(),
-    cargoTonnage: dbl(),
-    isCompleted: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    arrivalTimestamp: ts(),
+    departureTimestamp: ts(),
+    cargoTonnes: dbl(),
+    callStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -182,20 +237,22 @@ export const objCellPlan = defineObject({
   apiName: "CellPlan",
   displayName: "Cell Plan",
   pluralDisplayName: "Cell Plans",
-  description: "A declarative plan defining which cells exist, their required attestations, and allowed effects when fully attested.",
-  primaryKeyPropertyApiName: "cellPlanId",
-  titlePropertyApiName: "cellPlanId",
+  description: "A declarative plan defining which cells exist, which attestations each cell demands, and what effects a fully attested cell may emit.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    cellPlanId: str(),
-    cellName: str(),
-    requiredGates: int(),
-    currentGateStatus: str(),
-    lastEvaluatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    planVersion: str(),
+    requiredGateCount: int(),
+    planTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -205,51 +262,31 @@ export const objAttestation = defineObject({
   apiName: "Attestation",
   displayName: "Attestation",
   pluralDisplayName: "Attestations",
-  description: "A single attestation gate that must be satisfied for a cell plan to transition from blocked to ready.",
-  primaryKeyPropertyApiName: "attestationId",
-  titlePropertyApiName: "attestationId",
+  description: "An attestation record that satisfies a specific gate requirement within a cell plan.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    attestationId: str(),
+    entityId: str(),
     gateIndex: int(),
-    gateDescription: str(),
+    attestationDigest: str(),
     isSatisfied: bool(),
-    satisfiedAt: ts(),
-    cellPlanId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    satisfiedTimestamp: ts(),
+    issuerActorId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkPortHasBerths = defineLink({
-  apiName: "portHasBerths",
-  one: {
-    object: objWorldPort,
-    metadata: {
-      apiName: "berths",
-      displayName: "berths",
-      pluralDisplayName: "berths",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objBerth,
-    metadata: {
-      apiName: "port",
-      displayName: "port",
-      pluralDisplayName: "port",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "portId",
-});
-
-export const linkPortHasTerminals = defineLink({
-  apiName: "portHasTerminals",
+export const linkWorldPortHasTerminals = defineLink({
+  apiName: "worldPortHasTerminals",
   one: {
     object: objWorldPort,
     metadata: {
@@ -262,17 +299,40 @@ export const linkPortHasTerminals = defineLink({
   toMany: {
     object: objTerminal,
     metadata: {
-      apiName: "port",
-      displayName: "port",
-      pluralDisplayName: "port",
+      apiName: "parentPort",
+      displayName: "parentPort",
+      pluralDisplayName: "parentPort",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "portId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkVesselCallsAtPort = defineLink({
-  apiName: "vesselCallsAtPort",
+export const linkTerminalHasBerths = defineLink({
+  apiName: "terminalHasBerths",
+  one: {
+    object: objTerminal,
+    metadata: {
+      apiName: "berths",
+      displayName: "berths",
+      pluralDisplayName: "berths",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objBerth,
+    metadata: {
+      apiName: "parentTerminal",
+      displayName: "parentTerminal",
+      pluralDisplayName: "parentTerminal",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkVesselPortCallAtWorldPort = defineLink({
+  apiName: "vesselPortCallAtWorldPort",
   one: {
     object: objVesselPortCall,
     metadata: {
@@ -285,13 +345,13 @@ export const linkVesselCallsAtPort = defineLink({
   toMany: {
     object: objWorldPort,
     metadata: {
-      apiName: "port",
-      displayName: "port",
-      pluralDisplayName: "port",
+      apiName: "calledPort",
+      displayName: "calledPort",
+      pluralDisplayName: "calledPort",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "portCallId",
+  manyForeignKeyProperty: "entityId",
 });
 
 export const linkCellPlanRequiresAttestations = defineLink({
@@ -299,115 +359,104 @@ export const linkCellPlanRequiresAttestations = defineLink({
   one: {
     object: objCellPlan,
     metadata: {
-      apiName: "attestations",
-      displayName: "attestations",
-      pluralDisplayName: "attestations",
+      apiName: "requiredAttestations",
+      displayName: "requiredAttestations",
+      pluralDisplayName: "requiredAttestations",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objAttestation,
     metadata: {
-      apiName: "cellPlan",
-      displayName: "cellPlan",
-      pluralDisplayName: "cellPlan",
+      apiName: "governingPlan",
+      displayName: "governingPlan",
+      pluralDisplayName: "governingPlan",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "cellPlanId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkBerthAssignedToTerminal = defineLink({
-  apiName: "berthAssignedToTerminal",
+export const linkVesselPortCallUsesBerth = defineLink({
+  apiName: "vesselPortCallUsesBerth",
   one: {
-    object: objBerth,
+    object: objVesselPortCall,
     metadata: {
-      apiName: "assignedBerths",
-      displayName: "assignedBerths",
-      pluralDisplayName: "assignedBerths",
+      apiName: "assignedCalls",
+      displayName: "assignedCalls",
+      pluralDisplayName: "assignedCalls",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objTerminal,
+    object: objBerth,
     metadata: {
-      apiName: "terminal",
-      displayName: "terminal",
-      pluralDisplayName: "terminal",
+      apiName: "usedBerth",
+      displayName: "usedBerth",
+      pluralDisplayName: "usedBerth",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "berthId",
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "portActorToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "portActorGovernedRecords",
+      displayName: "portActorGovernedRecords",
+      pluralDisplayName: "portActorGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objWorldPort,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "portActorToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "portActorDomainItems",
+      displayName: "portActorDomainItems",
+      pluralDisplayName: "portActorDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objWorldPort,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterWorldPort = defineCreateObjectAction({
   objectType: objWorldPort,
   apiName: "register-world-port",
   displayName: "Register World Port",
-  description: "Registers a new world port into the registry with its UN/LOCODE, region facet, and initial operational status.",
+  description: "Registers a new world port in the port actor with UN/LOCODE, coordinates, and region facet.",
   status: "active",
   parameterConfiguration: {
-    portId: reqStr(),
+    entityId: reqStr(),
+    unLocode: reqStr(),
     portName: reqStr(),
-    countryCode: reqStr(),
-    region: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionEvaluateCellGates = defineCreateObjectAction({
-  objectType: objCellPlan,
-  apiName: "evaluate-cell-gates",
-  displayName: "Evaluate Cell Gates",
-  description: "Re-evaluates all 7 required attestation gates for a cell plan and transitions status to ready or blocked accordingly.",
-  status: "active",
-  parameterConfiguration: {
-    cellPlanId: reqStr(),
-    cellName: reqStr(),
-    requiredGates: reqInt(),
-    currentGateStatus: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionSatisfyAttestationGate = defineCreateObjectAction({
-  objectType: objAttestation,
-  apiName: "satisfy-attestation-gate",
-  displayName: "Satisfy Attestation Gate",
-  description: "Marks a single attestation gate as satisfied, recording the satisfaction timestamp.",
-  status: "active",
-  parameterConfiguration: {
-    attestationId: reqStr(),
-    gateIndex: reqInt(),
-    gateDescription: reqStr(),
-    isSatisfied: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRecordVesselPortCall = defineCreateObjectAction({
-  objectType: objVesselPortCall,
-  apiName: "record-vessel-port-call",
-  displayName: "Record Vessel Port Call",
-  description: "Ingests a new vessel port-call event from the vessel actor, linking the call to a world port.",
-  status: "active",
-  parameterConfiguration: {
-    portCallId: reqStr(),
-    vesselImo: reqStr(),
-    arrivalTime: reqTs(),
-    departureTime: reqTs(),
+    latitude: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -420,13 +469,70 @@ export const actionDeactivateBerth = defineCreateObjectAction({
   objectType: objBerth,
   apiName: "deactivate-berth",
   displayName: "Deactivate Berth",
-  description: "Sets a berth to unavailable, preventing new vessel assignments until reactivated.",
+  description: "Marks a berth as deactivated, preventing new vessel assignments.",
   status: "active",
   parameterConfiguration: {
-    berthId: reqStr(),
-    berthLabel: reqStr(),
-    maxVesselLengthMeters: reqDbl(),
+    entityId: reqStr(),
+    berthCode: reqStr(),
+    berthLengthMeters: reqDbl(),
     maxDraughtMeters: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRecordVesselPortCall = defineCreateObjectAction({
+  objectType: objVesselPortCall,
+  apiName: "record-vessel-port-call",
+  displayName: "Record Vessel Port Call",
+  description: "Records a vessel port call event fed from the vessel actor, linking the call to a world port and berth.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    vesselImo: reqStr(),
+    arrivalTimestamp: reqTs(),
+    departureTimestamp: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionEvaluateCellGates = defineCreateObjectAction({
+  objectType: objCellPlan,
+  apiName: "evaluate-cell-gates",
+  displayName: "Evaluate Cell Gates",
+  description: "Evaluates all 7 required gates for a cell plan and determines whether the plan is fully attested.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    planVersion: reqStr(),
+    requiredGateCount: reqInt(),
+    planTimestamp: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionSatisfyAttestationGate = defineCreateObjectAction({
+  objectType: objAttestation,
+  apiName: "satisfy-attestation-gate",
+  displayName: "Satisfy Attestation Gate",
+  description: "Marks a specific attestation gate as satisfied with a cryptographic digest and issuer identity.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    gateIndex: reqInt(),
+    attestationDigest: reqStr(),
+    isSatisfied: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

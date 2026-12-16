@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { WorldPort } from './WorldPort.js';
+import type { Berth } from './Berth.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,20 +18,24 @@ import type {
 
 export namespace VesselPortCall {
   export type PropertyKeys =
-    | 'arrivalTime'
-    | 'cargoTonnage'
+    | 'arrivalTimestamp'
+    | 'callStatus'
+    | 'canonicalTargetId'
+    | 'cargoTonnes'
     | 'createdAt'
-    | 'departureTime'
+    | 'departureTimestamp'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCompleted'
-    | 'portCallId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'vesselImo';
 
   export interface Links {
+    readonly assignedCalls: Berth.ObjectSet;
     readonly portCalls: WorldPort.ObjectSet;
   }
 
@@ -38,15 +43,27 @@ export namespace VesselPortCall {
     /**
      *   property status: active
      *
-     *   display name: 'ArrivalTime'
+     *   display name: 'ArrivalTimestamp'
      */
-    readonly arrivalTime: $PropType['timestamp'] | undefined;
+    readonly arrivalTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CargoTonnage'
+     *   display name: 'CallStatus'
      */
-    readonly cargoTonnage: $PropType['double'] | undefined;
+    readonly callStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CargoTonnes'
+     */
+    readonly cargoTonnes: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -56,15 +73,21 @@ export namespace VesselPortCall {
     /**
      *   property status: active
      *
-     *   display name: 'DepartureTime'
+     *   display name: 'DepartureTimestamp'
      */
-    readonly departureTime: $PropType['timestamp'] | undefined;
+    readonly departureTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -80,15 +103,15 @@ export namespace VesselPortCall {
     /**
      *   property status: active
      *
-     *   display name: 'IsCompleted'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isCompleted: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PortCallId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly portCallId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +151,16 @@ export interface VesselPortCall extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'VesselPortCall';
-  primaryKeyApiName: 'portCallId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: VesselPortCall.ObjectSet;
     props: VesselPortCall.Props;
     linksType: VesselPortCall.Links;
     strictProps: VesselPortCall.StrictProps;
-    requiredProps: 'portCallId';
+    requiredProps: 'entityId';
     apiName: 'VesselPortCall';
-    description: 'An event record of a vessel calling at a specific port, ingested from the vessel actor.';
+    description: 'A record of a vessel calling at a world port, fed by port-call events from the vessel actor.';
     displayName: 'Vessel Port Call';
     icon: {
       type: 'blueprint';
@@ -146,30 +169,43 @@ export interface VesselPortCall extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      assignedCalls: $ObjectMetadata.Link<Berth, true>;
       portCalls: $ObjectMetadata.Link<WorldPort, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'portCallId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ArrivalTime'
+       *   display name: 'ArrivalTimestamp'
        */
-      arrivalTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      arrivalTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CargoTonnage'
+       *   display name: 'CallStatus'
        */
-      cargoTonnage: $PropertyDef<'double', 'nullable', 'single'>;
+      callStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CargoTonnes'
+       */
+      cargoTonnes: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,15 +215,21 @@ export interface VesselPortCall extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DepartureTime'
+       *   display name: 'DepartureTimestamp'
        */
-      departureTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      departureTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +245,15 @@ export interface VesselPortCall extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCompleted'
+       *   display name: 'OntologyVerificationState'
        */
-      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PortCallId'
+       *   display name: 'RepositoryAnchorId'
        */
-      portCallId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +275,7 @@ export interface VesselPortCall extends $ObjectTypeDefinition {
     };
     rid: 'ri.VesselPortCall';
     status: 'ACTIVE';
-    titleProperty: 'portCallId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +285,7 @@ export const VesselPortCall = {
   type: 'object',
   apiName: 'VesselPortCall',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'portCallId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.VesselPortCall',

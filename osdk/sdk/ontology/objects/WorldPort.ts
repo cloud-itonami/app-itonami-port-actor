@@ -1,9 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Berth } from './Berth.js';
 import type { Terminal } from './Terminal.js';
 import type { VesselPortCall } from './VesselPortCall.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,23 +20,27 @@ import type {
 
 export namespace WorldPort {
   export type PropertyKeys =
-    | 'countryCode'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastSyncedAt'
-    | 'portCallId'
-    | 'portId'
+    | 'latitude'
+    | 'longitude'
+    | 'ontologyVerificationState'
     | 'portName'
-    | 'region'
+    | 'regionFacet'
+    | 'registrationTimestamp'
+    | 'repositoryAnchorId'
+    | 'unLocode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly berths: Berth.ObjectSet;
-    readonly port: $SingleLinkAccessor<VesselPortCall>;
+    readonly calledPort: $SingleLinkAccessor<VesselPortCall>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly terminals: Terminal.ObjectSet;
   }
 
@@ -43,9 +48,9 @@ export namespace WorldPort {
     /**
      *   property status: active
      *
-     *   display name: 'CountryCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly countryCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,6 +66,12 @@ export namespace WorldPort {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -73,27 +84,21 @@ export namespace WorldPort {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'Latitude'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly latitude: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastSyncedAt'
+     *   display name: 'Longitude'
      */
-    readonly lastSyncedAt: $PropType['timestamp'] | undefined;
+    readonly longitude: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PortCallId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly portCallId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'PortId'
-     */
-    readonly portId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -103,9 +108,27 @@ export namespace WorldPort {
     /**
      *   property status: active
      *
-     *   display name: 'Region'
+     *   display name: 'RegionFacet'
      */
-    readonly region: $PropType['string'] | undefined;
+    readonly regionFacet: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistrationTimestamp'
+     */
+    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UnLocode'
+     */
+    readonly unLocode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,16 +162,16 @@ export interface WorldPort extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'WorldPort';
-  primaryKeyApiName: 'portId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: WorldPort.ObjectSet;
     props: WorldPort.Props;
     linksType: WorldPort.Links;
     strictProps: WorldPort.StrictProps;
-    requiredProps: 'portId';
+    requiredProps: 'entityId';
     apiName: 'WorldPort';
-    description: 'A major world port registered in the port actor, identified by UN/LOCODE.';
+    description: 'A major world port registered in the port actor, identified by UN/LOCODE and geographic coordinates.';
     displayName: 'World Port';
     icon: {
       type: 'blueprint';
@@ -157,26 +180,27 @@ export interface WorldPort extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      berths: $ObjectMetadata.Link<Berth, true>;
-      port: $ObjectMetadata.Link<VesselPortCall, false>;
+      calledPort: $ObjectMetadata.Link<VesselPortCall, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       terminals: $ObjectMetadata.Link<Terminal, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'portId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CountryCode'
+       *   display name: 'CanonicalTargetId'
        */
-      countryCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,6 +216,12 @@ export interface WorldPort extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -204,27 +234,21 @@ export interface WorldPort extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'Latitude'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      latitude: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastSyncedAt'
+       *   display name: 'Longitude'
        */
-      lastSyncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      longitude: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PortCallId'
+       *   display name: 'OntologyVerificationState'
        */
-      portCallId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'PortId'
-       */
-      portId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,9 +258,27 @@ export interface WorldPort extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Region'
+       *   display name: 'RegionFacet'
        */
-      region: $PropertyDef<'string', 'nullable', 'single'>;
+      regionFacet: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistrationTimestamp'
+       */
+      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UnLocode'
+       */
+      unLocode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -252,7 +294,7 @@ export interface WorldPort extends $ObjectTypeDefinition {
     };
     rid: 'ri.WorldPort';
     status: 'ACTIVE';
-    titleProperty: 'portId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -262,7 +304,7 @@ export const WorldPort = {
   type: 'object',
   apiName: 'WorldPort',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'portId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.WorldPort',
